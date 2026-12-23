@@ -2,8 +2,15 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.geoverio</groupId>
   <artifactId>geoverio-java</artifactId>
-  <version>0.1.0</version>
+  <version>0.1.1</version>
   <name>GeoVerio Java</name>
+  <licenses>
+    <license>
+      <name>MIT License</name>
+      <url>https://opensource.org/license/mit/</url>
+      <distribution>repo</distribution>
+    </license>
+  </licenses>
   <description>Server-side client for GeoVerio APIs</description>
   <url>https://www.geoverio.com</url>
   <properties>
@@ -16,6 +23,13 @@
   </scm>
   <developers><developer><name>GeoVerio</name></developer></developers>
   <build>
+    <resources>
+      <resource>
+        <directory>${project.basedir}</directory>
+        <targetPath>META-INF</targetPath>
+        <includes><include>LICENSE</include></includes>
+      </resource>
+    </resources>
     <plugins>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
@@ -36,4 +50,46 @@
       </plugin>
     </plugins>
   </build>
+  <profiles>
+    <profile>
+      <id>release</id>
+      <build><plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-source-plugin</artifactId>
+          <version>3.3.1</version>
+          <executions><execution><goals><goal>jar-no-fork</goal></goals></execution></executions>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-javadoc-plugin</artifactId>
+          <version>3.11.2</version>
+          <executions><execution><goals><goal>jar</goal></goals></execution></executions>
+          <configuration><notimestamp>true</notimestamp></configuration>
+        </plugin>
+      </plugins></build>
+    </profile>
+    <profile>
+      <id>central</id>
+      <build><plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-gpg-plugin</artifactId>
+          <version>3.2.7</version>
+          <configuration><bestPractices>true</bestPractices></configuration>
+          <executions><execution><phase>verify</phase><goals><goal>sign</goal></goals></execution></executions>
+        </plugin>
+        <plugin>
+          <groupId>org.sonatype.central</groupId>
+          <artifactId>central-publishing-maven-plugin</artifactId>
+          <version>0.12.0</version>
+          <extensions>true</extensions>
+          <configuration>
+            <publishingServerId>central</publishingServerId>
+            <autoPublish>false</autoPublish>
+          </configuration>
+        </plugin>
+      </plugins></build>
+    </profile>
+  </profiles>
 </project>
