@@ -1,0 +1,39 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.geoverio</groupId>
+  <artifactId>geoverio-java</artifactId>
+  <version>0.1.0</version>
+  <name>GeoVerio Java</name>
+  <description>Server-side client for GeoVerio APIs</description>
+  <url>https://www.geoverio.com</url>
+  <properties>
+    <maven.compiler.release>17</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+  <scm>
+    <url>https://github.com/GeoVerio/geoverio-java</url>
+    <connection>scm:git:https://github.com/GeoVerio/geoverio-java.git</connection>
+  </scm>
+  <developers><developer><name>GeoVerio</name></developer></developers>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+      </plugin>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.5.0</version>
+        <executions><execution>
+          <phase>test</phase><goals><goal>java</goal></goals>
+          <configuration>
+            <mainClass>com.geoverio.CheckClient</mainClass>
+            <classpathScope>test</classpathScope>
+          </configuration>
+        </execution></executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>
